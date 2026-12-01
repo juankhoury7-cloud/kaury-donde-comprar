@@ -1,0 +1,17 @@
+name: Diagnóstico de una tienda
+on:
+  workflow_dispatch:
+    inputs:
+      origin: { description: 'https://tienda.com', required: true }
+      listing: { description: 'ruta del listado', required: true }
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/diag-tienda.mjs "${{ inputs.origin }}" "${{ inputs.listing }}"
